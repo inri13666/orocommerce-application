@@ -2,6 +2,7 @@ packages:
   - 'npm-package/codemirror-expression-editor'
   - 'npm-package/webpack-config-builder'
   - 'npm-package/stylelint-config'
+  - 'npm-package/karma-selenium4-webdriver-launcher'
 
 publicHoistPattern:
   - 'stylelint**'
@@ -17,3 +18,10 @@ allowedDeprecatedVersions:
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - "@oroinc/*"
+allowBuilds:
+  '@oroinc/codemirror-expression-editor': true
+  '@parcel/watcher': true
+  '@swc/core': true
+  core-js: true
+  core-js-pure: true
+  esbuild: true

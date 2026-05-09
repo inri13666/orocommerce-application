@@ -1,0 +1,39 @@
+name: orocommerce
+type: php
+docroot: public
+php_version: "8.5"
+webserver_type: nginx-fpm
+xdebug_enabled: false
+database:
+    type: postgres
+    version: "17"
+use_dns_when_possible: true
+composer_version: "2.2" # use this version to avoid issues with insecure packages
+web_environment:
+    # allow cli commands with xdebug to connect to the host machine,
+    # see https://docs.ddev.com/en/stable/users/debugging-profiling/step-debugging/#ide-setup
+    - PHP_IDE_CONFIG=serverName=orocommerce.local
+webimage_extra_packages:
+    - 'php${DDEV_PHP_VERSION}-redis'
+    - 'php${DDEV_PHP_VERSION}-tidy'
+    - 'php${DDEV_PHP_VERSION}-imap'
+    - 'php${DDEV_PHP_VERSION}-intl'
+    - jpegoptim
+    - pngquant
+dbimage_extra_packages: [ postgresql-17-repack ]
+corepack_enable: true
+nodejs_version: "24"
+additional_fqdns:
+    - orocommerce.local
+project_tld: local
+default_container_timeout: "240"
+
+upload_dirs:
+    - ./media
+    - ./../var/data
+    - ./../var/sessions
+
+hooks:
+    post-start:
+        # regenerate vendor directory on every start to ensure it is up to date
+        -   exec: "composer install --ignore-platform-reqs --no-scripts"

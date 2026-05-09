@@ -1,0 +1,15 @@
+# After application installed, you can add extra daemons to run in the web container.
+# This is useful for running development servers, watchers, or any other long-running processes
+# that need to be active while you work on your project.
+#
+# To enable extra daemons uncomment and run `ddev restart` to enable web extra daemons
+web_extra_daemons:
+    -   name: "message-queue"
+        command: "php bin/console oro:message-queue:consume --memory-limit=256M --time-limit=3600"
+        directory: /var/www/html
+    -   name: "assets-watcher"
+        command: "php bin/console oro:assets:build --watch"
+        directory: /var/www/html
+    -   name: "websocket"
+        command: "php bin/console gos:websocket:server"
+        directory: /var/www/html

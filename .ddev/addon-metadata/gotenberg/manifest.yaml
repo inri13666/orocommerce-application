@@ -1,0 +1,8 @@
+name: gotenberg
+repository: echavaillaz/ddev-gotenberg
+version: 1.0.1
+install_date: "2026-05-09T12:04:00+03:00"
+project_files:
+    - docker-compose.gotenberg.yaml
+global_files: []
+removal_actions: []
